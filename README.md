@@ -84,5 +84,5 @@ liquid/           separate Gradle project (AGP 9, Kotlin 2.4, compileSdk 37.1)
   download queue) are the obvious first targets.
 - `lite` and `glass` resource trees are copies of shared screens, so they can
   drift if a change is made to only one.
-- ~46 MB of the repo is vendored binaries (parser jars, LiquidDroid AARs) kept
+- ~54 MB of the repo is vendored binaries (parser jars, LiquidDroid AARs) kept
   in-tree so the build is reproducible without a private artifact host.

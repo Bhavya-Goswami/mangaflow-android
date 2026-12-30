@@ -1,8 +1,7 @@
 # mangaflow-android
 
-A protected copy of the MangaFlow native Android reader used to build new
-versions without touching the original at `~/Documents/MangaFlow`. Kotlin +
-platform Views only (no AndroidX, no Compose, no WebView) — except the
+The MangaFlow native Android reader — the current source of truth for new
+versions. Kotlin + platform Views only (no AndroidX, no Compose, no WebView) — except the
 `liquid` edition, which deliberately adds Compose for the LiquidDroid glass
 dock/switches.
 
