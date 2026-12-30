@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <attr name="primary" format="color" />
+    <attr name="on_primary" format="color" />
+    <attr name="primary_container" format="color" />
+    <attr name="on_primary_container" format="color" />
+    <attr name="secondary" format="color" />
+    <attr name="on_secondary" format="color" />
+    <attr name="secondary_container" format="color" />
+    <attr name="on_secondary_container" format="color" />
+    <attr name="tertiary" format="color" />
+    <attr name="on_tertiary" format="color" />
+    <attr name="tertiary_container" format="color" />
+    <attr name="on_tertiary_container" format="color" />
+    <attr name="accent" format="color" />
+    <attr name="accent_ink" format="color" />
+    <attr name="warn" format="color" />
+    <attr name="nav_indicator" format="color" />
+</resources>

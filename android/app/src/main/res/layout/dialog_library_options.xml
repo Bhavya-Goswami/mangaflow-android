@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/space_xl"
+        android:paddingEnd="@dimen/space_xl"
+        android:paddingTop="@dimen/space_md"
+        android:paddingBottom="@dimen/space_md">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            style="@style/Text.MangaFlow.Label"
+            android:text="@string/show_label"
+            android:textColor="?attr/primary" />
+
+        <RadioGroup
+            android:id="@+id/showGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs">
+
+            <RadioButton
+                android:id="@+id/showAll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_all"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/showUnread"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_unread"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/showDownloaded"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_downloaded"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/showBookmarked"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_bookmarked"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/showCompleted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_completed"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/showUnavailable"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_unavailable"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            style="@style/Text.MangaFlow.Label"
+            android:text="@string/shelf_label"
+            android:textColor="?attr/primary" />
+
+        <RadioGroup
+            android:id="@+id/shelfGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs">
+
+            <RadioButton
+                android:id="@+id/shelfAll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/filter_all"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/shelfReading"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/shelf_reading"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/shelfCompleted"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/shelf_completed"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/shelfOnHold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/shelf_on_hold"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/shelfCatchup"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/shelf_catchup"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/shelfAlmost"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/shelf_almost_done"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/shelfDormant"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/shelf_dormant"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            style="@style/Text.MangaFlow.Label"
+            android:text="@string/sort_by"
+            android:textColor="?attr/primary" />
+
+        <RadioGroup
+            android:id="@+id/sortGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs">
+
+            <RadioButton
+                android:id="@+id/sortRecent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sort_recent"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/sortTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sort_title"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/sortLastRead"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sort_last_read"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/sortLastUpdated"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sort_last_updated"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/sortUnread"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sort_unread"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/sortAdded"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sort_added"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/sortSource"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sort_source"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/sortProgress"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/sort_progress"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+        </RadioGroup>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_md"
+            style="@style/Text.MangaFlow.Label"
+            android:text="@string/layout_label"
+            android:textColor="?attr/primary"
+            android:visibility="gone" />
+
+        <RadioGroup
+            android:id="@+id/layoutGroup"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_xs"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <RadioButton
+                android:id="@+id/layoutGrid"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/grid_view"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+
+            <RadioButton
+                android:id="@+id/layoutList"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/list_view"
+                android:textColor="@color/text"
+                android:textSize="14sp" />
+        </RadioGroup>
+
+        <Button
+            android:id="@+id/btnSheetDuplicates"
+            style="@style/Widget.MangaFlow.Button.Ghost"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="@string/duplicates" />
+
+        <Button
+            android:id="@+id/btnOptionsDone"
+            style="@style/Widget.MangaFlow.Button.Tonal"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/space_lg"
+            android:text="@string/done" />
+    </LinearLayout>
+</ScrollView>

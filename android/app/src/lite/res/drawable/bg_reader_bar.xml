@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Reader chrome: matte black capsule, hairline, no glass gradient. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#F20A0A0A" />
+    <stroke
+        android:width="1dp"
+        android:color="@color/lite_stroke" />
+    <corners android:radius="26dp" />
+</shape>

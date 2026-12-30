@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Container inside a settings switch row that the liquid build fills
+         with a LiquidDroid LiquidSwitch at runtime. Harmless everywhere else:
+         the standard/lite layouts keep their android.widget.Switch. -->
+    <item name="settingSwitchHost" type="id" />
+    <!-- Container inside a settings slider row that the liquid build fills
+         with a LiquidDroid LiquidSlider at runtime. Harmless elsewhere. -->
+    <item name="settingSliderHost" type="id" />
+    <!-- Lite row/header views (dot-matrix percent, status token, chapter count).
+         Declared here so every flavor generates the id: the adapters bind them
+         through findViewById, and only the lite layouts actually contain them. -->
+    <item name="pctText" type="id" />
+    <item name="state" type="id" />
+    <item name="chapterCount" type="id" />
+    <item name="sourceLabel" type="id" />
+</resources>

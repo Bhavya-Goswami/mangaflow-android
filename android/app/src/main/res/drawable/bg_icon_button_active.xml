@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Matches bg_icon_button geometry: 40dp disc inset in the 48dp target. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/ripple">
+    <item android:id="@android:id/mask">
+        <inset android:inset="4dp">
+            <shape android:shape="oval">
+                <solid android:color="#FFFFFFFF" />
+            </shape>
+        </inset>
+    </item>
+    <item>
+        <inset android:inset="4dp">
+            <shape android:shape="oval">
+                <solid android:color="?attr/tertiary_container" />
+                <stroke
+                    android:width="1dp"
+                    android:color="?attr/tertiary" />
+            </shape>
+        </inset>
+    </item>
+</ripple>

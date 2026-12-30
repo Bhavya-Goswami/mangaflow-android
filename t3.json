@@ -1,0 +1,21 @@
+{
+  "$schema": "https://t3.codes/schema/t3.json",
+  "defaultThreadEnvMode": "worktree",
+  "scripts": [
+    {
+      "name": "Build standard debug APK",
+      "command": "export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools JAVA_HOME=/opt/homebrew/opt/openjdk@17 && cd android && ./gradlew assembleStandardDebug",
+      "icon": "build"
+    },
+    {
+      "name": "Build lite debug APK",
+      "command": "export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools JAVA_HOME=/opt/homebrew/opt/openjdk@17 && cd android && ./gradlew assembleLiteDebug",
+      "icon": "build"
+    },
+    {
+      "name": "Build liquid debug APK",
+      "command": "export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools JAVA_HOME=/opt/homebrew/opt/openjdk@27 && cd liquid && ./gradlew assembleGlassDebug",
+      "icon": "build"
+    }
+  ]
+}

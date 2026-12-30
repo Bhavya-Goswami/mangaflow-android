@@ -1,0 +1,303 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/bg"
+    android:focusable="true"
+    android:focusableInTouchMode="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingStart="@dimen/space_lg"
+        android:paddingEnd="@dimen/space_lg"
+        android:paddingTop="@dimen/space_sm"
+        android:paddingBottom="@dimen/space_sm">
+
+        <TextView
+            android:id="@+id/screenTitle"
+            style="@style/Text.MangaFlow.Display"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:autoSizeTextType="uniform"
+            android:autoSizeMinTextSize="22sp"
+            android:autoSizeMaxTextSize="26sp"
+            android:autoSizeStepGranularity="1sp"
+            android:text="@string/library" />
+
+        <ImageButton
+            android:id="@+id/btnTopSort"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_icon_button"
+            android:padding="13dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_sort"
+            android:tint="@color/muted"
+            android:visibility="gone"
+            android:contentDescription="@string/cd_sort" />
+
+        <ImageButton
+            android:id="@+id/btnTopUpdates"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_icon_button"
+            android:padding="13dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_updates"
+            android:tint="@color/muted"
+            android:contentDescription="@string/cd_updates"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnTopClear"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_icon_button"
+            android:padding="13dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_clear"
+            android:tint="@color/muted"
+            android:contentDescription="@string/cd_clear"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnTopQueue"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_icon_button"
+            android:padding="13dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_nav_download"
+            android:tint="@color/muted"
+            android:contentDescription="@string/cd_queue"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btnTopIncognito"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_icon_button"
+            android:padding="13dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_incognito"
+            android:tint="@color/muted"
+            android:contentDescription="@string/cd_incognito" />
+
+        <ImageButton
+            android:id="@+id/btnTopStats"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_icon_button"
+            android:padding="13dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_stats"
+            android:tint="@color/muted"
+            android:contentDescription="@string/cd_stats" />
+
+        <ImageButton
+            android:id="@+id/btnTopSettings"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="4dp"
+            android:background="@drawable/bg_icon_button"
+            android:padding="13dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_settings"
+            android:tint="@color/muted"
+            android:contentDescription="@string/cd_settings" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <include layout="@layout/view_library_tab" />
+
+        <include layout="@layout/view_browse_tab" />
+
+        <include layout="@layout/view_history_tab" />
+
+        <include layout="@layout/view_downloads_tab" />
+
+        <ImageButton
+            android:id="@+id/resumeFab"
+            android:layout_width="52dp"
+            android:layout_height="52dp"
+            android:layout_gravity="bottom|end"
+            android:layout_marginEnd="@dimen/space_lg"
+            android:layout_marginBottom="92dp"
+            android:background="@drawable/bg_icon_button"
+            android:padding="15dp"
+            android:scaleType="fitCenter"
+            android:src="@drawable/ic_play"
+            android:tint="@color/text"
+            android:elevation="8dp"
+            android:contentDescription="@string/resume"
+            android:visibility="gone" />
+
+        <FrameLayout
+            android:id="@+id/navDock"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="bottom"
+            android:layout_marginStart="@dimen/space_lg"
+            android:layout_marginEnd="@dimen/space_lg"
+            android:layout_marginBottom="@dimen/space_lg"
+            android:elevation="8dp"
+            android:background="@drawable/bg_nav_bar">
+
+        <View
+            android:id="@+id/navPill"
+            android:layout_width="56dp"
+            android:layout_height="40dp"
+            android:layout_gravity="center_vertical"
+            android:background="@drawable/bg_nav_indicator" />
+
+        <LinearLayout
+            android:id="@+id/navBar"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:padding="4dp">
+
+        <LinearLayout
+            android:id="@+id/navLibrary"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:id="@+id/navLibraryIcon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_nav_library"
+                android:tint="#FFFFFF"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/navLibraryLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/library"
+                android:textColor="#FFFFFF"
+                android:textSize="11sp"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navBrowse"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:id="@+id/navBrowseIcon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_nav_browse"
+                android:tint="#8CFFFFFF"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/navBrowseLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/browse"
+                android:textColor="#8CFFFFFF"
+                android:textSize="11sp"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navHistory"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:id="@+id/navHistoryIcon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_nav_history"
+                android:tint="#8CFFFFFF"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/navHistoryLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/history"
+                android:textColor="#8CFFFFFF"
+                android:textSize="11sp"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/navDownloads"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:clickable="true"
+            android:focusable="true"
+            android:paddingTop="7dp"
+            android:paddingBottom="7dp">
+
+            <ImageView
+                android:id="@+id/navDownloadsIcon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:src="@drawable/ic_nav_download"
+                android:tint="#8CFFFFFF"
+                android:contentDescription="@null" />
+
+            <TextView
+                android:id="@+id/navDownloadsLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="@string/downloads"
+                android:textColor="#8CFFFFFF"
+                android:textSize="11sp"
+                android:fontFamily="sans-serif-medium" />
+        </LinearLayout>
+        </LinearLayout>
+        </FrameLayout>
+    </FrameLayout>
+</LinearLayout>

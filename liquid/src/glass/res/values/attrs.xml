@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lite-only attribute: ink placed on the red accent (white). -->
+<resources>
+    <attr name="accent_on" format="color" />
+</resources>

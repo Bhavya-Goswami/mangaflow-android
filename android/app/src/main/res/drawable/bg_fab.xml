@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_hovered="true">
+        <layer-list>
+            <item>
+                <ripple android:color="@color/ripple_on_primary">
+                    <item>
+                        <shape android:shape="oval">
+                            <gradient
+                                android:angle="135"
+                                android:startColor="?attr/primary"
+                                android:endColor="?attr/primary_container" />
+                        </shape>
+                    </item>
+                </ripple>
+            </item>
+            <item>
+                <shape android:shape="oval">
+                    <solid android:color="#26FFFFFF" />
+                </shape>
+            </item>
+        </layer-list>
+    </item>
+    <item>
+        <ripple android:color="@color/ripple_on_primary">
+            <item>
+                <shape android:shape="oval">
+                    <gradient
+                        android:angle="135"
+                        android:startColor="?attr/primary"
+                        android:endColor="?attr/primary_container" />
+                </shape>
+            </item>
+        </ripple>
+    </item>
+</selector>

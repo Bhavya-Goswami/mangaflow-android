@@ -1,0 +1,119 @@
+plugins {
+    id 'com.android.application'
+    id 'org.jetbrains.kotlin.android'
+}
+
+def keystorePropsFile = rootProject.file("keystore.properties")
+def keystoreProps = new Properties()
+if (keystorePropsFile.exists()) {
+    keystoreProps.load(new FileInputStream(keystorePropsFile))
+    def requiredKeys = ['storeFile', 'storePassword', 'keyAlias', 'keyPassword']
+    def missingKeys = requiredKeys.findAll { !keystoreProps.containsKey(it) }
+    if (!missingKeys.isEmpty()) {
+        throw new GradleException(
+            "keystore.properties is missing required key(s): ${missingKeys.join(', ')}. " +
+            "See android/keystore.properties.example."
+        )
+    }
+}
+
+android {
+    namespace 'com.mangaflow.app'
+    compileSdk 36
+    buildToolsVersion '36.1.0'
+
+    defaultConfig {
+        applicationId 'com.mangaflow.app'
+        minSdk 26
+        targetSdk 36
+        versionCode 2
+        versionName '2.0'
+        multiDexEnabled true
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    signingConfigs {
+        release {
+            if (keystorePropsFile.exists()) {
+                storeFile file(keystoreProps['storeFile'])
+                storePassword keystoreProps['storePassword']
+                keyAlias keystoreProps['keyAlias']
+                keyPassword keystoreProps['keyPassword']
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            if (keystorePropsFile.exists()) { signingConfig signingConfigs.release }
+        }
+    }
+
+    // "standard" is the shipped app. "mihon" is a separate experimental build
+    // (own applicationId + label, installs side-by-side) with Mihon
+    // extension hosting enabled; in main the same code is compiled but
+    // gated off via the mihon_enabled resource.
+    flavorDimensions += "edition"
+    productFlavors {
+        standard {
+            dimension "edition"
+            resValue "bool", "mihon_enabled", "false"
+            resValue "bool", "lite_enabled", "false"
+            resValue "bool", "liquid_enabled", "false"
+        }
+        mihon {
+            dimension "edition"
+            applicationIdSuffix ".mihon"
+            resValue "bool", "mihon_enabled", "true"
+            resValue "bool", "lite_enabled", "false"
+            resValue "bool", "liquid_enabled", "false"
+        }
+        // "lite" is a separate barebones app (own applicationId + label) with
+        // only Browse/Search, Library/History, Downloads, Source list + NSFW.
+        // The same code is compiled; lite_enabled gates the clutter off and
+        // src/lite/res supplies the AMOLED Nothing-style theme.
+        lite {
+            dimension "edition"
+            applicationIdSuffix ".lite"
+            resValue "bool", "mihon_enabled", "false"
+            resValue "bool", "lite_enabled", "true"
+            // The "liquid" edition is built by the separate Gradle project in
+            // ../liquid (LiquidDroid glass dock + switches); it reuses these
+            // sources, so the flag must exist in every flavor here too.
+            resValue "bool", "liquid_enabled", "false"
+        }
+    }
+
+    packaging {
+        resources {
+            excludes += [
+                    'META-INF/*.kotlin_module',
+                    'META-INF/*.version',
+                    'META-INF/DEPENDENCIES',
+                    'META-INF/LICENSE*',
+                    'META-INF/NOTICE*',
+                    'META-INF/INDEX.LIST'
+            ]
+        }
+    }
+
+    lint {
+        abortOnError false
+    }
+}
+
+dependencies {
+    // The Nyora parser engine (kotatsu-parsers) is a Kotlin/JVM+OkHttp+Jsoup
+    // stack. It is bundled here so the app scrapes sources on-device with no
+    // server, no Mac, and no cloud dependency.
+    implementation files('libs/nyora-helper.jar')
+}

@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Lite chapter row — dense hairline table (image 2) rather than a card: serif
+  title on the left, mono telemetry meta under it, and a right-aligned status
+  token that the adapter fills with [READ] / [NEW]. The red dot is the only
+  colour, and it marks state (unread), per image 1's weekend rows.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="horizontal"
+    android:gravity="center_vertical"
+    android:descendantFocusability="blocksDescendants"
+    android:background="@drawable/bg_row_divider"
+    android:paddingStart="20dp"
+    android:paddingEnd="12dp"
+    android:paddingTop="13dp"
+    android:paddingBottom="13dp">
+
+    <CheckBox
+        android:id="@+id/check"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/space_sm"
+        android:clickable="false"
+        android:focusable="false"
+        android:visibility="gone" />
+
+    <View
+        android:id="@+id/unreadDot"
+        android:layout_width="5dp"
+        android:layout_height="5dp"
+        android:layout_marginEnd="11dp"
+        android:background="@drawable/bg_dot" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/title"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:fontFamily="serif"
+            android:textColor="@color/text"
+            android:textSize="16sp"
+            android:letterSpacing="-0.01"
+            android:maxLines="2"
+            android:ellipsize="end" />
+
+        <TextView
+            android:id="@+id/meta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:fontFamily="@font/space_mono_regular"
+            android:letterSpacing="0.04"
+            android:textColor="@color/faint"
+            android:textSize="9sp"
+            android:maxLines="1"
+            android:ellipsize="end" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/state"
+        style="@style/Text.MangaFlow.Dot.Token"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:paddingStart="8dp"
+        android:paddingEnd="8dp"
+        android:paddingTop="4dp"
+        android:paddingBottom="2dp"
+        android:textColor="@color/faint"
+        android:maxLines="1"
+        android:visibility="gone" />
+
+    <ImageButton
+        android:id="@+id/dlIcon"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="6dp"
+        android:background="@drawable/bg_icon_button"
+        android:padding="12dp"
+        android:scaleType="fitCenter"
+        android:src="@drawable/ic_download_circle"
+        android:tint="@color/muted"
+        android:contentDescription="@string/download" />
+</LinearLayout>

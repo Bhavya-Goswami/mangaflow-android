@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Lite editorial serif: list titles and display numerals. The reference set
+  pairs a serif content voice with mono chrome (image 1), so this is the one
+  place a serif is allowed — never for UI chrome or buttons.
+-->
+<resources>
+
+    <style name="Text.MangaFlow.Serif" parent="">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <!-- Large editorial numeral (image 1's "21"): one per screen at most. -->
+    <style name="Text.MangaFlow.Serif.Display" parent="Text.MangaFlow.Serif">
+        <item name="android:textSize">56sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <!-- Telemetry line: "LIBRARY / 24 :: 3 H AGO" (image 2). -->
+    <style name="Text.MangaFlow.Telemetry" parent="">
+        <item name="android:textColor">@color/faint</item>
+        <item name="android:textSize">9sp</item>
+        <item name="android:fontFamily">@font/space_mono_regular</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.12</item>
+    </style>
+
+    <!-- =====================================================================
+         Dot-matrix (Doto). The reference screens use it as the machine voice:
+         screen titles, hero numerals, page counters and state tokens. Doto has
+         no italic and a single weight, and its dots need air — always pair it
+         with letterSpacing >= 0 and never with synthetic bold.
+         Do not use it for body copy or anything under ~10sp.
+         ===================================================================== -->
+    <style name="Text.MangaFlow.Dot" parent="">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/doto</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <!-- Hero numeral: the one big number on a screen (reference C). -->
+    <style name="Text.MangaFlow.Dot.Display" parent="Text.MangaFlow.Dot">
+        <item name="android:textSize">44sp</item>
+        <item name="android:letterSpacing">0.02</item>
+    </style>
+
+    <!-- Telemetry token: NEW / READ / PAGE 12 / 180. -->
+    <style name="Text.MangaFlow.Dot.Token" parent="Text.MangaFlow.Dot">
+        <item name="android:textSize">10sp</item>
+        <item name="android:letterSpacing">0.08</item>
+    </style>
+</resources>

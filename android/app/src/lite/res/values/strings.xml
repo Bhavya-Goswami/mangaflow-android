@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Separate installable app: side-by-side with the full build. -->
+    <string name="app_name">MangaFlow Lite</string>
+    <string name="about_line">MangaFlow Lite — the essentials, on device.</string>
+</resources>

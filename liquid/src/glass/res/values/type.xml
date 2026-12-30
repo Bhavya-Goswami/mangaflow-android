@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Lite editorial serif: list titles and display numerals. The reference set
+  pairs a serif content voice with mono chrome (image 1), so this is the one
+  place a serif is allowed — never for UI chrome or buttons.
+-->
+<resources>
+
+    <style name="Text.MangaFlow.Serif" parent="">
+        <item name="android:textColor">@color/text</item>
+        <item name="android:textSize">17sp</item>
+        <item name="android:fontFamily">serif</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+
+    <!-- Large editorial numeral (image 1's "21"): one per screen at most. -->
+    <style name="Text.MangaFlow.Serif.Display" parent="Text.MangaFlow.Serif">
+        <item name="android:textSize">56sp</item>
+        <item name="android:letterSpacing">-0.02</item>
+    </style>
+
+    <!-- Telemetry line: "LIBRARY / 24 :: 3 H AGO" (image 2). -->
+    <style name="Text.MangaFlow.Telemetry" parent="">
+        <item name="android:textColor">@color/faint</item>
+        <item name="android:textSize">9sp</item>
+        <item name="android:fontFamily">@font/space_mono_regular</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:letterSpacing">0.12</item>
+    </style>
+</resources>

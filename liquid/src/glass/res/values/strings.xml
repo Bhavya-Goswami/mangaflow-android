@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Separate installable app: side-by-side with the full build. -->
+    <string name="app_name">MangaFlow Liquid</string>
+    <string name="about_line">MangaFlow Liquid — the essentials, under glass.</string>
+    <!-- Short labels for the reader-settings LiquidSegments controls. -->
+    <string name="reader_mode_rtl_short">RTL</string>
+    <string name="reader_mode_ltr_short">LTR</string>
+    <string name="reader_mode_vertical_short">Vertical</string>
+    <string name="reader_mode_webtoon_short">Webtoon</string>
+</resources>

@@ -1,0 +1,26 @@
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+
+# Gradle / Android build
+.gradle/
+build/
+android/.gradle/
+android/build/
+android/app/build/
+android/local.properties
+*.apk
+*.aab
+
+# Native build output
+liquid/build/
+liquid/target/
+
+# Release signing
+keystore.properties
+*.jks
+*.keystore
+
+.DS_Store
+*.log
