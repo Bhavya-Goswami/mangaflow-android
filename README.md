@@ -16,6 +16,58 @@ from one codebase, each with its own package id.
 `lite` is gated by `lite_enabled` resource booleans, `mihon` by `mihon_enabled`,
 `liquid` by `liquid_enabled`. Every flavor defines all three.
 
+## Screenshots
+
+### Standard — `com.mangaflow.app`
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/standard/library.jpg" width="220" alt="Standard edition library"><br><sub>Library</sub></td>
+    <td align="center"><img src="docs/screenshots/standard/browse.jpg" width="220" alt="Standard edition browse"><br><sub>Browse</sub></td>
+    <td align="center"><img src="docs/screenshots/standard/history.jpg" width="220" alt="Standard edition history"><br><sub>History</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/standard/downloads.jpg" width="220" alt="Standard edition downloads"><br><sub>Downloads</sub></td>
+    <td align="center"><img src="docs/screenshots/standard/settings.jpg" width="220" alt="Standard edition settings"><br><sub>Settings</sub></td>
+    <td align="center"><img src="docs/screenshots/standard/title-detail.jpg" width="220" alt="Standard edition title detail"><br><sub>Title detail</sub></td>
+  </tr>
+</table>
+
+### Lite — `com.mangaflow.app.lite`
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/lite/library.jpg" width="220" alt="Lite edition library"><br><sub>Library</sub></td>
+    <td align="center"><img src="docs/screenshots/lite/browse.jpg" width="220" alt="Lite edition browse"><br><sub>Browse</sub></td>
+    <td align="center"><img src="docs/screenshots/lite/history.jpg" width="220" alt="Lite edition history"><br><sub>History</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/lite/downloads.jpg" width="220" alt="Lite edition downloads empty state"><br><sub>Downloads</sub></td>
+    <td align="center"><img src="docs/screenshots/lite/settings.jpg" width="220" alt="Lite edition settings"><br><sub>Settings</sub></td>
+    <td align="center"><img src="docs/screenshots/lite/title-detail.jpg" width="220" alt="Lite edition title detail"><br><sub>Title detail</sub></td>
+  </tr>
+</table>
+
+### Liquid — `com.mangaflow.app.liquid`
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/liquid/library.jpg" width="220" alt="Liquid edition library"><br><sub>Library</sub></td>
+    <td align="center"><img src="docs/screenshots/liquid/browse.jpg" width="220" alt="Liquid edition browse"><br><sub>Browse</sub></td>
+    <td align="center"><img src="docs/screenshots/liquid/history.jpg" width="220" alt="Liquid edition history"><br><sub>History</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/liquid/downloads.jpg" width="220" alt="Liquid edition downloads"><br><sub>Downloads</sub></td>
+    <td align="center"><img src="docs/screenshots/liquid/download-queue.jpg" width="220" alt="Liquid edition download queue"><br><sub>Download queue</sub></td>
+    <td align="center"><img src="docs/screenshots/liquid/settings.jpg" width="220" alt="Liquid edition settings with Liquid Glass controls"><br><sub>Settings</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/liquid/title-detail.jpg" width="220" alt="Liquid edition title detail"><br><sub>Title detail</sub></td>
+    <td></td>
+    <td></td>
+  </tr>
+</table>
+
 ## What's inside
 
 - **Reader** — paged and strip reading, zoom, chapter transitions, reading stats.
