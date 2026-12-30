@@ -47,7 +47,7 @@ cd liquid && ./gradlew assembleGlassDebug        # outputs: liquid/build/outputs
 
 ## Hard constraints
 
-- All edits stay inside `~/Documents/MangaFlow-v2`.
+- All edits stay inside `~/Desktop/github/MangaFlow-v2`.
 - Respect explicit user selections (e.g. chosen source). Never force-migrate prefs.
 - `lite` and `liquid` are gated by `lite_enabled` / `liquid_enabled` /
   `mihon_enabled` resource booleans — a feature hidden in lite must check the
