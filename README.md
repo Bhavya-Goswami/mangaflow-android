@@ -1,22 +1,24 @@
-# MangaFlow for Android
+<p align="center">
+  <img src="assets/readme/hero.webp" width="100%" alt="MangaFlow — a native Android manga reader in three editions: Standard, Lite, and Liquid">
+</p>
 
-A native Android manga reader written in Kotlin with **platform Views only** —
-no AndroidX, no Compose, no WebView in the core app. Four editions are built
-from one codebase, each with its own package id.
+MangaFlow is a native Android manga reader: build a library from about 960
+sources, read downloaded chapters offline, and pick the edition that fits how
+you want your phone to feel. The core app is written in Kotlin with platform
+Views only — no AndroidX, no Compose, no WebView.
 
 ## Editions
 
 | Edition | Package | What it is |
 |---|---|---|
-| `standard` | `com.mangaflow.app` | The full app. Library, browse, reader, downloads, settings. |
-| `lite` | `com.mangaflow.app.lite` | Barebones AMOLED build: Browse/Search, Library/History, Downloads, source list. Nothing-style black + red theme. |
-| `mihon` | `com.mangaflow.app.mihon` | Experimental Mihon extension hosting. |
-| `liquid` (`glass`) | `com.mangaflow.app.liquid` | Separate Gradle project in `liquid/`. Reuses the Android core sources, adds Compose-based LiquidDroid glass dock and switches. minSdk 31, arm64-v8a. |
-
-`lite` is gated by `lite_enabled` resource booleans, `mihon` by `mihon_enabled`,
-`liquid` by `liquid_enabled`. Every flavor defines all three.
+| **Standard** | `com.mangaflow.app` | The full app. Library, browse, reader, downloads, settings. |
+| **Lite** | `com.mangaflow.app.lite` | Barebones AMOLED build: browse and search, library and history, downloads, source list. Nothing-style black and red. |
+| **Liquid** | `com.mangaflow.app.liquid` | Glass edition in its own Gradle project. Reuses the core sources and adds a Compose-based LiquidDroid glass dock and switches. Android 12+, arm64-v8a. |
+| **Mihon** | `com.mangaflow.app.mihon` | Experimental Mihon extension hosting. |
 
 ## Screenshots
+
+Real screens from the three installable editions.
 
 ### Standard — `com.mangaflow.app`
 
@@ -73,26 +75,18 @@ from one codebase, each with its own package id.
 - **Reader** — paged and strip reading, zoom, chapter transitions, reading stats.
 - **Library** — favourites, history, bookmarks, read sets, reading log, JSON export/import (`mangaflow-transfer` format).
 - **Downloads** — queue + store, offline reading.
-- **Sources** — Mihon-compatible source store and migration.
-- **Covers** — own loader with a 20-hop redirect cap and blocked-host list.
-- **Motion** — all animation lives in `Motion.kt` (spring, `ItemEntrance`, `popIn`, `pressScale`, blur). A single `MOTION_ENABLED` flag, driven by prefs and system "remove animations", kills every animation including reveal transitions.
-- **Glass** — `RenderEffect` blur (API 31+), quantised to 0.5dp per frame, skipped when motion is off.
-
-The manga source parsing engine ships as a bundled jar (`.libs/nyora-helper.jar`,
-~960 sources). The app talks to it only through `Engine.kt`. Do not rebuild it.
+- **Sources** — Mihon-compatible source store and migration, backed by a bundled parser engine with about 960 sources.
+- **Covers** — own loader with a 20-hop redirect cap and a blocked-host list.
+- **Motion** — spring transitions, staggered entrances, and press feedback, all switched off by one preference or the system "remove animations" setting.
+- **Glass** — real `RenderEffect` blur on Android 12+, skipped when motion is off.
 
 ## Build
 
-Toolchain on this machine:
+You need the Android SDK, **JDK 17** for `android/`, and **JDK 21+** for
+`liquid/` (it is a separate Gradle project).
 
 ```sh
-export ANDROID_HOME=/opt/homebrew/share/android-commandlinetools
-```
-
-`android/` builds with **JDK 17**; `liquid/` needs **JDK 21+** (Java 27 is installed).
-
-```sh
-# main project, one flavor at a time
+# main project — one flavor at a time
 cd android
 ./gradlew assembleStandardDebug    # or assembleLiteDebug / assembleMihonDebug
 # -> android/app/build/outputs/apk/<flavor>/debug/
@@ -106,35 +100,18 @@ cd liquid
 Signed release builds read `android/keystore.properties` (see
 `keystore.properties.example`). Keystores and `keystore.properties` are gitignored.
 
-## Verification
-
-This repo is verified by **compiling and `apksigner`** only. There is no emulator
-or device in the automated loop, so nothing here claims runtime testing.
-
-## Layout
-
-```
-android/          main Gradle project (standard, lite, mihon flavors)
-  app/src/main/   shared Kotlin sources (77 files, ~20.6k lines)
-  app/src/lite/   lite-only resources (AMOLED theme)
-  app/libs/       nyora-helper.jar
-liquid/           separate Gradle project (AGP 9, Kotlin 2.4, compileSdk 37.1)
-  src/glass/      glass resources + Compose chrome
-  libs/           nyora-helper-liquid.jar
-  vendor/         vendored LiquidDroid / Glasmio maven artifacts
-```
-
-## Design docs
-
-- `PLAN.md` — motion overhaul audit: call-site counts, per-surface gaps, constraints.
-- `DESIGN-lite.md` — breakdown of the visual references behind the lite edition.
-- `AGENTS.md` — working notes for agents editing this repo.
-
 ## Known limitations
 
-- No unit tests yet. The pure-logic parts (`Prefs`, `LibraryStore`, export/import,
-  download queue) are the obvious first targets.
+- No unit tests yet. The pure-logic parts (`Prefs`, `LibraryStore`,
+  export/import, download queue) are the obvious first targets.
 - `lite` and `glass` resource trees are copies of shared screens, so they can
   drift if a change is made to only one.
 - ~54 MB of the repo is vendored binaries (parser jars, LiquidDroid AARs) kept
   in-tree so the build is reproducible without a private artifact host.
+- Verified by compiling and `apksigner` only — there is no automated emulator
+  or device run.
+
+## For developers
+
+Edition flags, project layout, architecture notes, and the local toolchain live
+in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).

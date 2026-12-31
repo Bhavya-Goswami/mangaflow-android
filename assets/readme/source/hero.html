@@ -1,0 +1,129 @@
+<!--
+  MangaFlow README hero (1200x600 CSS px, rendered at 2x).
+  Re-render from the repo root:
+    "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --disable-gpu --hide-scrollbars \
+      --force-device-scale-factor=2 --window-size=1200,600 \
+      --screenshot="$PWD/assets/readme/source/hero-2x.png" "file://$PWD/assets/readme/source/hero.html"
+  then convert to assets/readme/hero.webp (Pillow: quality=90, method=6).
+-->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MangaFlow README hero</title>
+<style>
+  :root{
+    --bg:#08070C;
+    --fg:#F7F4FF;
+    --muted:#B6AECB;
+    --violet:#A78BFA;
+    --red:#E5484D;
+    --blue:#5B8DEF;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{width:1200px;height:600px;background:var(--bg);overflow:hidden}
+  body{
+    position:relative;
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",Roboto,sans-serif;
+    color:var(--fg);
+    -webkit-font-smoothing:antialiased;
+  }
+  .bg{
+    position:absolute;inset:0;
+    background:
+      radial-gradient(640px 540px at 915px 100px, rgba(124,92,255,.30), transparent 68%),
+      radial-gradient(480px 440px at 1110px 470px, rgba(56,124,255,.24), transparent 70%),
+      radial-gradient(400px 340px at 650px 560px, rgba(229,72,77,.13), transparent 72%),
+      linear-gradient(180deg,#0A0812 0%, #07060B 100%);
+  }
+  .wrap{
+    position:absolute;inset:0;
+    padding:0 12px 0 68px;
+    display:flex;align-items:center;justify-content:space-between;
+  }
+  .copy{width:520px;padding-bottom:10px}
+  .brand{display:flex;align-items:center;gap:16px;margin-bottom:30px}
+  .brand img{width:52px;height:52px;border-radius:13px;box-shadow:0 10px 28px rgba(0,0,0,.65);display:block}
+  .eyebrow{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:14px;letter-spacing:.24em;color:#C4B5F7;text-transform:uppercase;padding-top:3px;
+  }
+  h1{
+    font-size:104px;line-height:.94;letter-spacing:-.045em;font-weight:700;
+    background:linear-gradient(180deg,#FFFFFF 38%,#C9B8FF 135%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    margin-left:-6px;
+  }
+  .tag{
+    margin-top:22px;font-size:23px;line-height:1.42;color:#BDB5D2;max-width:480px;font-weight:400;text-wrap:balance;
+  }
+  .chips{display:flex;gap:10px;margin-top:30px}
+  .chip{
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:14px;color:#DCD5EF;padding:7px 13px;
+    border:1px solid rgba(255,255,255,.14);border-radius:999px;
+    background:rgba(255,255,255,.045);white-space:nowrap;
+  }
+  .stage{position:relative;width:600px;height:600px;flex:none}
+  .phone{
+    position:absolute;border-radius:28px;overflow:hidden;background:#000;
+    border:1px solid rgba(255,255,255,.20);
+  }
+  .phone img{width:100%;height:100%;object-fit:cover;display:block}
+  .lite{
+    width:189px;height:432px;left:34px;top:98px;
+    transform:rotate(-8deg);z-index:1;
+    box-shadow:0 30px 64px -10px rgba(229,72,77,.32), 0 22px 48px -14px rgba(0,0,0,.9), 0 0 0 4px rgba(10,8,14,.92);
+  }
+  .liquid{
+    width:189px;height:432px;left:372px;top:98px;
+    transform:rotate(8deg);z-index:1;
+    box-shadow:0 30px 64px -10px rgba(64,140,255,.36), 0 22px 48px -14px rgba(0,0,0,.9), 0 0 0 4px rgba(10,8,14,.92);
+  }
+  .standard{
+    width:222px;height:508px;left:195px;top:38px;z-index:2;border-radius:31px;
+    box-shadow:0 36px 84px -12px rgba(138,100,255,.46), 0 26px 52px -16px rgba(0,0,0,.92), 0 0 0 4px rgba(10,8,14,.95);
+  }
+  .legend{
+    position:absolute;left:0;right:0;top:566px;
+    display:flex;justify-content:center;align-items:center;gap:26px;
+    font-family:ui-monospace,"SF Mono",Menlo,monospace;
+    font-size:13.5px;letter-spacing:.18em;text-transform:uppercase;color:#A79FBD;
+  }
+  .legend span{display:inline-flex;align-items:center;gap:8px}
+  .dot{width:7px;height:7px;border-radius:50%;display:inline-block}
+  .dot.v{background:var(--violet);box-shadow:0 0 10px rgba(167,139,250,.9)}
+  .dot.r{background:var(--red);box-shadow:0 0 10px rgba(229,72,77,.9)}
+  .dot.b{background:var(--blue);box-shadow:0 0 10px rgba(91,141,239,.9)}
+</style>
+</head>
+<body>
+  <div class="bg"></div>
+  <div class="wrap">
+    <div class="copy">
+      <div class="brand">
+        <img src="../../../android/app/src/main/res/mipmap-xxxhdpi/ic_launcher.png" alt="">
+        <div class="eyebrow">Android manga reader</div>
+      </div>
+      <h1>MangaFlow</h1>
+      <p class="tag">One native engine. Three hand-built editions. A manga reader for people who care how their phone feels.</p>
+      <div class="chips">
+        <span class="chip">Kotlin</span>
+        <span class="chip">Platform Views</span>
+        <span class="chip">Offline reading</span>
+        <span class="chip">~960 sources</span>
+      </div>
+    </div>
+    <div class="stage">
+      <div class="phone lite"><img src="../../../docs/screenshots/lite/library.jpg" alt=""></div>
+      <div class="phone liquid"><img src="../../../docs/screenshots/liquid/library.jpg" alt=""></div>
+      <div class="phone standard"><img src="../../../docs/screenshots/standard/library.jpg" alt=""></div>
+      <div class="legend">
+        <span><i class="dot v"></i>Standard</span>
+        <span><i class="dot r"></i>Lite</span>
+        <span><i class="dot b"></i>Liquid</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
