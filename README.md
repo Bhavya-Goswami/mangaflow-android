@@ -115,3 +115,7 @@ Signed release builds read `android/keystore.properties` (see
 
 Edition flags, project layout, architecture notes, and the local toolchain live
 in [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
